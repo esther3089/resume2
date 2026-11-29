@@ -1,6 +1,5 @@
 import React from 'react';
 import type { GeneratedResume } from '../../types';
-import { Mail, Phone, MapPin, Globe, CheckCircle2 } from 'lucide-react';
 
 interface TemplateProps {
   resume: GeneratedResume;
@@ -10,59 +9,70 @@ export const ModernProfessional: React.FC<TemplateProps> = ({ resume }) => {
   const { content } = resume;
 
   return (
-    <div className="bg-white text-slate-800 p-8 sm:p-10 shadow-lg max-w-[210mm] mx-auto min-h-[297mm] font-sans text-[13px] leading-relaxed border border-slate-200 print:shadow-none print:border-none print:p-6">
+    <div
+      style={{
+        boxSizing: 'border-box',
+        width: '100%',
+        maxWidth: '210mm',
+        margin: '0 auto',
+        backgroundColor: '#ffffff',
+        color: '#1e293b',
+        padding: '28px 36px',
+        fontFamily: "'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+        lineHeight: 1.45,
+        fontSize: '11px'
+      }}
+    >
       {/* Header */}
-      <header className="border-b-2 border-blue-900 pb-5 mb-5">
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 uppercase">
+      <header style={{ borderBottom: '2px solid #0f172a', paddingBottom: '12px', marginBottom: '16px' }}>
+        <h1
+          style={{
+            margin: '0 0 4px 0',
+            fontSize: '24px',
+            fontWeight: 800,
+            letterSpacing: '0.5px',
+            color: '#0f172a',
+            textTransform: 'uppercase'
+          }}
+        >
           {content.fullName}
         </h1>
-        <p className="text-blue-800 font-semibold text-base mt-1 tracking-wide">
+
+        <div style={{ fontSize: '13px', fontWeight: 700, color: '#1e40af', marginBottom: '8px', letterSpacing: '0.2px' }}>
           {resume.jobTitle}
-        </p>
+        </div>
 
         {/* Contact info row */}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-600 mt-3">
-          <span className="flex items-center gap-1.5 font-medium text-slate-700">
-            <Mail className="w-3.5 h-3.5 text-blue-700" />
-            {content.email}
-          </span>
-          {content.phone && (
-            <span className="flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-blue-700" />
-              {content.phone}
-            </span>
-          )}
-          {content.location && (
-            <span className="flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-blue-700" />
-              {content.location}
-            </span>
-          )}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', fontSize: '10.5px', color: '#475569' }}>
+          <span><strong>Email:</strong> {content.email}</span>
+          {content.phone && <span><strong>Phone:</strong> {content.phone}</span>}
+          {content.location && <span><strong>Location:</strong> {content.location}</span>}
           {content.links?.linkedin && (
-            <span className="flex items-center gap-1.5 text-blue-700">
-              <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-              {content.links.linkedin.replace(/^https?:\/\//, '')}
-            </span>
-          )}
-          {content.links?.portfolio && (
-            <span className="flex items-center gap-1.5 text-blue-700">
-              <Globe className="w-3.5 h-3.5" />
-              {content.links.portfolio.replace(/^https?:\/\//, '')}
-            </span>
+            <span><strong>LinkedIn:</strong> {content.links.linkedin.replace(/^https?:\/\//, '')}</span>
           )}
         </div>
       </header>
 
       {/* Main Content Sections */}
-      <div className="space-y-5">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
         {/* Professional Summary */}
         {content.professionalSummary && (
           <section>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-blue-900 border-b border-blue-100 pb-1 mb-2 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-blue-600"></span>
-              Professional Summary
+            <h2
+              style={{
+                margin: '0 0 6px 0',
+                fontSize: '11.5px',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.8px',
+                color: '#0f172a',
+                borderBottom: '1px solid #cbd5e1',
+                paddingBottom: '3px'
+              }}
+            >
+              PROFESSIONAL SUMMARY
             </h2>
-            <p className="text-slate-700 leading-normal text-justify">
+            <p style={{ margin: 0, textAlign: 'justify', color: '#334155', lineHeight: 1.5 }}>
               {content.professionalSummary}
             </p>
           </section>
@@ -71,18 +81,28 @@ export const ModernProfessional: React.FC<TemplateProps> = ({ resume }) => {
         {/* Skills by Category */}
         {content.skillsByCategory && content.skillsByCategory.length > 0 && (
           <section>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-blue-900 border-b border-blue-100 pb-1 mb-2 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-blue-600"></span>
-              Core Competencies & Technical Skills
+            <h2
+              style={{
+                margin: '0 0 6px 0',
+                fontSize: '11.5px',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.8px',
+                color: '#0f172a',
+                borderBottom: '1px solid #cbd5e1',
+                paddingBottom: '3px'
+              }}
+            >
+              CORE COMPETENCIES & TECHNICAL SKILLS
             </h2>
-            <div className="space-y-1.5">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
               {content.skillsByCategory.map((cat, idx) => (
-                <div key={idx} className="flex flex-col sm:flex-row sm:items-start text-xs">
-                  <span className="font-semibold text-slate-900 sm:w-44 shrink-0">
+                <div key={idx} style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
+                  <span style={{ fontWeight: 700, color: '#0f172a', minWidth: '150px' }}>
                     {cat.category}:
                   </span>
-                  <span className="text-slate-700">
-                    {cat.skills.join(' • ')}
+                  <span style={{ color: '#334155' }}>
+                    {cat.skills.join('  •  ')}
                   </span>
                 </div>
               ))}
@@ -93,25 +113,37 @@ export const ModernProfessional: React.FC<TemplateProps> = ({ resume }) => {
         {/* Professional Experience */}
         {content.workExperience && content.workExperience.length > 0 && (
           <section>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-blue-900 border-b border-blue-100 pb-1 mb-2.5 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-blue-600"></span>
-              Work Experience
+            <h2
+              style={{
+                margin: '0 0 8px 0',
+                fontSize: '11.5px',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.8px',
+                color: '#0f172a',
+                borderBottom: '1px solid #cbd5e1',
+                paddingBottom: '3px'
+              }}
+            >
+              PROFESSIONAL WORK EXPERIENCE
             </h2>
-            <div className="space-y-4">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {content.workExperience.map((exp) => (
-                <div key={exp.id} className="space-y-1">
-                  <div className="flex justify-between items-baseline flex-wrap">
-                    <h3 className="font-bold text-slate-900 text-sm">
-                      {exp.title}
-                      <span className="font-semibold text-blue-800 ml-1.5">— {exp.company}</span>
-                    </h3>
-                    <span className="text-xs font-medium text-slate-500">
-                      {exp.startDate} – {exp.current ? 'Present' : exp.endDate} {exp.location && `| ${exp.location}`}
+                <div key={exp.id}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '2px' }}>
+                    <span style={{ fontWeight: 700, fontSize: '11.5px', color: '#0f172a' }}>
+                      {exp.title} <span style={{ color: '#1e40af', fontWeight: 600 }}>| {exp.company}</span>
+                    </span>
+                    <span style={{ fontWeight: 600, color: '#64748b', fontSize: '10.5px' }}>
+                      {exp.startDate} – {exp.endDate}
                     </span>
                   </div>
-                  <ul className="list-disc list-outside ml-4 space-y-1 text-slate-700 text-xs">
+                  <div style={{ fontStyle: 'italic', color: '#64748b', fontSize: '10px', marginBottom: '4px' }}>
+                    {exp.location}
+                  </div>
+                  <ul style={{ margin: 0, paddingLeft: '16px', color: '#334155', lineHeight: 1.45 }}>
                     {exp.bullets.map((bullet, bIdx) => (
-                      <li key={bIdx} className="pl-0.5">
+                      <li key={bIdx} style={{ marginBottom: '2px' }}>
                         {bullet}
                       </li>
                     ))}
@@ -125,81 +157,88 @@ export const ModernProfessional: React.FC<TemplateProps> = ({ resume }) => {
         {/* Education (Permanent Anchor: Lagos State University 2015–2019) */}
         {content.education && content.education.length > 0 && (
           <section>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-blue-900 border-b border-blue-100 pb-1 mb-2 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-blue-600"></span>
-              Education & Academic Background
+            <h2
+              style={{
+                margin: '0 0 6px 0',
+                fontSize: '11.5px',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.8px',
+                color: '#0f172a',
+                borderBottom: '1px solid #cbd5e1',
+                paddingBottom: '3px'
+              }}
+            >
+              EDUCATION & ACADEMIC BACKGROUND
             </h2>
-            <div className="space-y-2">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               {content.education.map((edu) => (
                 <div key={edu.id}>
-                  <div className="flex justify-between items-baseline flex-wrap">
-                    <h3 className="font-bold text-slate-900 text-sm">
-                      {edu.degree} in {edu.fieldOfStudy}
-                      <span className="font-semibold text-blue-800 ml-1.5">— {edu.institution}</span>
-                    </h3>
-                    <span className="text-xs font-medium text-slate-500">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                    <span style={{ fontWeight: 700, fontSize: '11.5px', color: '#0f172a' }}>
+                      {edu.degree} in {edu.fieldOfStudy} <span style={{ color: '#1e40af', fontWeight: 600 }}>| {edu.institution}</span>
+                    </span>
+                    <span style={{ fontWeight: 600, color: '#64748b', fontSize: '10.5px' }}>
                       {edu.startDate} – {edu.endDate}
                     </span>
                   </div>
-                  {edu.details && edu.details.length > 0 && (
-                    <ul className="list-disc list-outside ml-4 mt-1 text-xs text-slate-600 space-y-0.5">
-                      {edu.details.map((d, dIdx) => (
-                        <li key={dIdx}>{d}</li>
-                      ))}
-                    </ul>
-                  )}
                 </div>
               ))}
             </div>
           </section>
         )}
 
-        {/* Certifications & Professional Development */}
+        {/* Certifications */}
         {content.certifications && content.certifications.length > 0 && (
           <section>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-blue-900 border-b border-blue-100 pb-1 mb-2 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-blue-600"></span>
-              Certifications & Professional Development
+            <h2
+              style={{
+                margin: '0 0 6px 0',
+                fontSize: '11.5px',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.8px',
+                color: '#0f172a',
+                borderBottom: '1px solid #cbd5e1',
+                paddingBottom: '3px'
+              }}
+            >
+              CERTIFICATIONS & PROFESSIONAL CREDENTIALS
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <ul style={{ margin: 0, paddingLeft: '16px', color: '#334155', lineHeight: 1.45 }}>
               {content.certifications.map((cert) => (
-                <div key={cert.id} className="flex items-start gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-blue-700 shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-semibold text-slate-800">{cert.name}</span>
-                    <span className="text-slate-500"> — {cert.issuer} ({cert.date})</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Awards & Honors */}
-        {content.achievements && content.achievements.length > 0 && (
-          <section>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-blue-900 border-b border-blue-100 pb-1 mb-2 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-blue-600"></span>
-              Key Achievements & Awards
-            </h2>
-            <ul className="list-disc list-outside ml-4 space-y-1 text-slate-700 text-xs">
-              {content.achievements.map((ach, aIdx) => (
-                <li key={aIdx}>{ach}</li>
+                <li key={cert.id} style={{ marginBottom: '2px' }}>
+                  <strong>{cert.name}</strong> — {cert.issuer} ({cert.date})
+                </li>
               ))}
             </ul>
           </section>
         )}
 
-        {/* Languages */}
-        {content.languages && content.languages.length > 0 && (
+        {/* Key Achievements */}
+        {content.achievements && content.achievements.length > 0 && (
           <section>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-blue-900 border-b border-blue-100 pb-1 mb-1.5 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-blue-600"></span>
-              Languages
+            <h2
+              style={{
+                margin: '0 0 6px 0',
+                fontSize: '11.5px',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.8px',
+                color: '#0f172a',
+                borderBottom: '1px solid #cbd5e1',
+                paddingBottom: '3px'
+              }}
+            >
+              KEY PROFESSIONAL ACHIEVEMENTS
             </h2>
-            <p className="text-xs text-slate-700">
-              {content.languages.map((l) => `${l.language} (${l.proficiency})`).join('  •  ')}
-            </p>
+            <ul style={{ margin: 0, paddingLeft: '16px', color: '#334155', lineHeight: 1.45 }}>
+              {content.achievements.map((ach, aIdx) => (
+                <li key={aIdx} style={{ marginBottom: '2px' }}>
+                  {ach}
+                </li>
+              ))}
+            </ul>
           </section>
         )}
       </div>

@@ -12,12 +12,12 @@ export async function exportResumeToPdf(resume: GeneratedResume, elementId: stri
     throw new Error('Please ensure you are viewing the resume preview before exporting.');
   }
 
-  // Clone node offscreen with explicit fixed dimensions to avoid viewport or zoom artifacts
+  // Clone node offscreen with exact printable A4 dimensions to ensure razor-sharp formatting
   const clone = targetElement.cloneNode(true) as HTMLElement;
   clone.id = 'temp-pdf-export-clone';
   clone.style.width = '794px'; // 210mm at 96 DPI
   clone.style.minHeight = '1123px'; // 297mm at 96 DPI
-  clone.style.maxWidth = '794px';
+  clone.style.boxSizing = 'border-box';
   clone.style.transform = 'none';
   clone.style.margin = '0 auto';
   clone.style.backgroundColor = '#ffffff';
@@ -29,16 +29,14 @@ export async function exportResumeToPdf(resume: GeneratedResume, elementId: stri
   document.body.appendChild(clone);
 
   try {
-    // html2canvas-pro natively supports Tailwind v4 modern color functions (oklch, color-mix, etc.)
     const canvas = await html2canvas(clone, {
-      scale: 2,
+      scale: 2, // 2x for retina-grade crisp text
       useCORS: true,
       logging: false,
       backgroundColor: '#ffffff',
       windowWidth: 794
     });
 
-    const imgData = canvas.toDataURL('image/jpeg', 0.98);
     const pdf = new jsPDF({
       orientation: 'portrait',
       unit: 'mm',
@@ -49,22 +47,45 @@ export async function exportResumeToPdf(resume: GeneratedResume, elementId: stri
     const pdfWidth = 210;
     const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
 
-    // Render image to PDF page(s)
-    let heightLeft = pdfHeight;
-    let position = 0;
-    const pageHeight = 297;
+    // Single-page or multi-page handling without layout scatter
+    if (pdfHeight <= 297) {
+      const imgData = canvas.toDataURL('image/jpeg', 0.98);
+      pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight, undefined, 'FAST');
+    } else {
+      // Clean page slicing
+      const pageCanvas = document.createElement('canvas');
+      const ctx = pageCanvas.getContext('2d');
+      const pageHeightPx = Math.floor((297 * canvas.width) / pdfWidth);
+      pageCanvas.width = canvas.width;
+      pageCanvas.height = pageHeightPx;
 
-    pdf.addImage(imgData, 'JPEG', 0, position, pdfWidth, pdfHeight, undefined, 'FAST');
-    heightLeft -= pageHeight;
+      let sourceY = 0;
+      let isFirstPage = true;
 
-    while (heightLeft > 5) {
-      position = heightLeft - pdfHeight;
-      pdf.addPage();
-      pdf.addImage(imgData, 'JPEG', 0, position, pdfWidth, pdfHeight, undefined, 'FAST');
-      heightLeft -= pageHeight;
+      while (sourceY < canvas.height) {
+        if (!isFirstPage) {
+          pdf.addPage();
+        }
+
+        if (ctx) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+          const currentHeight = Math.min(pageHeightPx, canvas.height - sourceY);
+          ctx.drawImage(
+            canvas,
+            0, sourceY, canvas.width, currentHeight,
+            0, 0, canvas.width, currentHeight
+          );
+          const pageImgData = pageCanvas.toDataURL('image/jpeg', 0.98);
+          pdf.addImage(pageImgData, 'JPEG', 0, 0, pdfWidth, 297, undefined, 'FAST');
+        }
+
+        sourceY += pageHeightPx;
+        isFirstPage = false;
+      }
     }
 
-    // Direct, reliable file download via file-saver (works 100% on mobile and desktop)
+    // Direct, immediate file save
     const pdfBlob = pdf.output('blob');
     saveAs(pdfBlob, fileName);
   } catch (err: any) {

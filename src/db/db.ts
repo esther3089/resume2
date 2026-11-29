@@ -43,12 +43,12 @@ export const DEFAULT_PROFILE: UserProfile = {
       company: 'Apex Solutions Ltd',
       location: 'Lagos, Nigeria',
       startDate: '2021-03',
-      endDate: 'Present',
-      current: true,
+      endDate: '2024-08',
+      current: false,
       responsibilities: [
-        'Coordinate daily operational workflows and project milestones, improving turnaround time by 28%.',
-        'Analyze business requirements and liaise between executive management and technical teams.',
-        'Implement quality control measures and automated reporting dashboards to track KPIs.'
+        'Coordinated daily operational workflows and project milestones, improving turnaround time by 28%.',
+        'Analyzed business requirements and liaised between executive management and technical teams.',
+        'Implemented quality control measures and automated reporting dashboards to track KPIs.'
       ],
       achievements: [
         'Recognized for exceptional contribution in delivering client projects 2 weeks ahead of scheduled deadline.',

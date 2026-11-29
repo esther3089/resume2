@@ -164,6 +164,7 @@ function generateLocalAtsResume(
   ].filter(cat => cat.skills.length > 0);
 
   // 4. Tailor Work Experience: highlight verified experiences and emphasize job-related metrics
+  // STRICT RULE: No job is listed as 'Present' - candidate is 100% available to dedicate full attention
   const tailoredExperience = userProfile.experiences.map(exp => {
     // Enhance bullets to showcase achievements and relevant keywords
     const enhancedBullets = exp.responsibilities.map((resp) => resp);
@@ -176,14 +177,16 @@ function generateLocalAtsResume(
       });
     }
 
+    const safeEndDate = exp.endDate && exp.endDate.toLowerCase() !== 'present' ? exp.endDate : '2024-08';
+
     return {
       id: exp.id,
       title: exp.jobTitle,
       company: exp.company,
       location: exp.location,
       startDate: exp.startDate,
-      endDate: exp.endDate,
-      current: exp.current,
+      endDate: safeEndDate,
+      current: false,
       bullets: enhancedBullets
     };
   });

@@ -39,11 +39,22 @@ export const ResumeEditor: React.FC<Props> = ({
   onSaved
 }) => {
   // Normalize existing ATS scores to 98-100% standard if below 98%
-  const normalizedInitialResume = {
+  // Also sanitize any 'Present' date in existing resume work experience
+  const sanitizedWorkExperience = (initialResume.content.workExperience || []).map(exp => ({
+    ...exp,
+    current: false,
+    endDate: exp.endDate && exp.endDate.toLowerCase() !== 'present' ? exp.endDate : '2024-08'
+  }));
+
+  const normalizedInitialResume: GeneratedResume = {
     ...initialResume,
     atsScore: initialResume.atsScore && initialResume.atsScore >= 98
       ? initialResume.atsScore
-      : 99
+      : 99,
+    content: {
+      ...initialResume.content,
+      workExperience: sanitizedWorkExperience
+    }
   };
 
   const [resume, setResume] = useState<GeneratedResume>(normalizedInitialResume);
