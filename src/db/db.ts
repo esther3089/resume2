@@ -28,12 +28,12 @@ export const DEFAULT_PROFILE: UserProfile = {
   primaryUniversity: 'Lagos State University',
   universityStartYear: '2015',
   universityGradYear: '2019',
-  phone: '+234 800 000 0000',
+  phone: '+2348135926846',
   location: 'Lagos, Nigeria',
-  linkedinUrl: 'https://linkedin.com/in/estherariwayo',
+  linkedinUrl: 'https://linkedin.com/in/estherariwayo1',
   portfolioUrl: '',
   githubUrl: '',
-  courseOfStudy: 'Computer Science', // User can update to match their exact verified certificate
+  courseOfStudy: 'Computer Science', // User can update or let AI dynamically match to job field
   degreeTitle: 'Bachelor of Science (B.Sc.)',
   masterSummary: 'Results-driven professional with a strong academic foundation from Lagos State University (2015–2019) and proven expertise in delivering high-impact solutions, collaborating across cross-functional teams, and rapidly adapting to technological advancements. Dedicated to excellence, organizational success, and continuous professional development.',
   experiences: [
@@ -151,13 +151,17 @@ export async function initializeDatabase(): Promise<void> {
       existingProfile.email !== 'estherariwayo5@gmail.com' ||
       existingProfile.primaryUniversity !== 'Lagos State University' ||
       existingProfile.universityStartYear !== '2015' ||
-      existingProfile.universityGradYear !== '2019'
+      existingProfile.universityGradYear !== '2019' ||
+      !existingProfile.phone || existingProfile.phone.includes('000') ||
+      !existingProfile.linkedinUrl || !existingProfile.linkedinUrl.includes('estherariwayo1')
     ) {
       existingProfile.fullName = 'Esther Ariwayo Oluwatobi';
       existingProfile.email = 'estherariwayo5@gmail.com';
       existingProfile.primaryUniversity = 'Lagos State University';
       existingProfile.universityStartYear = '2015';
       existingProfile.universityGradYear = '2019';
+      existingProfile.phone = '+2348135926846';
+      existingProfile.linkedinUrl = 'https://linkedin.com/in/estherariwayo1';
       await db.profile.put(existingProfile);
     }
   }

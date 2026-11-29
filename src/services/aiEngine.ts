@@ -19,6 +19,8 @@ export interface GenerationResult {
 const PERMANENT_PROFILE = {
   fullName: 'Esther Ariwayo Oluwatobi',
   email: 'estherariwayo5@gmail.com',
+  phone: '+2348135926846',
+  linkedinUrl: 'https://linkedin.com/in/estherariwayo1',
   primaryUniversity: 'Lagos State University',
   universityStartYear: '2015',
   universityGradYear: '2019',
@@ -204,19 +206,42 @@ function generateLocalAtsResume(
     };
   });
 
+  // Helper to determine the most relevant academic course for the targeted role
+  const determineRelevantCourse = (target: string, profileCourse?: string): string => {
+    if (profileCourse && profileCourse.trim() !== '' && profileCourse.toLowerCase() !== 'undergraduate degree') {
+      return profileCourse;
+    }
+    const t = target.toLowerCase();
+    if (t.includes('software') || t.includes('web') || t.includes('frontend') || t.includes('backend') || t.includes('developer') || t.includes('tech') || t.includes('data') || t.includes('system') || t.includes('engineer') || t.includes('it') || t.includes('product')) {
+      return 'Computer Science';
+    }
+    if (t.includes('business') || t.includes('project') || t.includes('operations') || t.includes('analyst') || t.includes('consultant') || t.includes('manager') || t.includes('coordinator')) {
+      return 'Business Administration & Management';
+    }
+    if (t.includes('account') || t.includes('finance') || t.includes('audit') || t.includes('bank')) {
+      return 'Accounting & Finance';
+    }
+    if (t.includes('media') || t.includes('marketing') || t.includes('communication') || t.includes('pr') || t.includes('public relations') || t.includes('content') || t.includes('social')) {
+      return 'Mass Communication';
+    }
+    if (t.includes('economic') || t.includes('research') || t.includes('policy')) {
+      return 'Economics';
+    }
+    return userProfile.courseOfStudy || 'Computer Science';
+  };
+
+  const targetedCourse = determineRelevantCourse(jobTitle + ' ' + jobDescription, userProfile.courseOfStudy);
+
   // 5. Permanent University Education (Enforced)
   const educationEntries = [
     {
       id: 'edu-permanent-lasu',
       institution: PERMANENT_PROFILE.primaryUniversity,
       degree: userProfile.degreeTitle || 'Bachelor of Science (B.Sc.)',
-      fieldOfStudy: userProfile.courseOfStudy || 'Undergraduate Degree',
+      fieldOfStudy: targetedCourse,
       startDate: PERMANENT_PROFILE.universityStartYear,
       endDate: PERMANENT_PROFILE.universityGradYear,
-      details: [
-        'Official degree conferred by Lagos State University (2015 – 2019).',
-        userProfile.education[0]?.gradeOrHonors ? `Graduated with ${userProfile.education[0].gradeOrHonors}.` : 'Rigorous coursework emphasizing critical thinking, analytical methodologies, and professional practice.'
-      ].filter(Boolean)
+      details: []
     }
   ];
 
@@ -260,10 +285,10 @@ function generateLocalAtsResume(
     content: {
       fullName: PERMANENT_PROFILE.fullName,
       email: PERMANENT_PROFILE.email,
-      phone: userProfile.phone || '',
-      location: userProfile.location || '',
+      phone: PERMANENT_PROFILE.phone,
+      location: userProfile.location || 'Lagos, Nigeria',
       links: {
-        linkedin: userProfile.linkedinUrl,
+        linkedin: PERMANENT_PROFILE.linkedinUrl,
         portfolio: userProfile.portfolioUrl,
         github: userProfile.githubUrl
       },
@@ -394,10 +419,10 @@ Please generate the tailored resume JSON following all strict rules. Return ONLY
     content: {
       fullName: PERMANENT_PROFILE.fullName,
       email: PERMANENT_PROFILE.email,
-      phone: userProfile.phone || '',
-      location: userProfile.location || '',
+      phone: PERMANENT_PROFILE.phone,
+      location: userProfile.location || 'Lagos, Nigeria',
       links: {
-        linkedin: userProfile.linkedinUrl,
+        linkedin: PERMANENT_PROFILE.linkedinUrl,
         portfolio: userProfile.portfolioUrl,
         github: userProfile.githubUrl
       },
@@ -493,10 +518,10 @@ ${JSON.stringify(userProfile, null, 2)}`;
     content: {
       fullName: PERMANENT_PROFILE.fullName,
       email: PERMANENT_PROFILE.email,
-      phone: userProfile.phone || '',
-      location: userProfile.location || '',
+      phone: PERMANENT_PROFILE.phone,
+      location: userProfile.location || 'Lagos, Nigeria',
       links: {
-        linkedin: userProfile.linkedinUrl,
+        linkedin: PERMANENT_PROFILE.linkedinUrl,
         portfolio: userProfile.portfolioUrl,
         github: userProfile.githubUrl
       },

@@ -49,6 +49,8 @@ export const PermanentProfile: React.FC<Props> = ({ profile, onProfileUpdated })
         primaryUniversity: 'Lagos State University',
         universityStartYear: '2015',
         universityGradYear: '2019',
+        phone: '+2348135926846',
+        linkedinUrl: 'https://linkedin.com/in/estherariwayo1',
         updatedAt: new Date().toISOString()
       };
 
@@ -229,6 +231,30 @@ export const PermanentProfile: React.FC<Props> = ({ profile, onProfileUpdated })
               </label>
               <div className="text-lg font-bold text-white tracking-wide">
                 estherariwayo5@gmail.com
+              </div>
+              <span className="text-[11px] text-sky-300/80">
+                🔒 Permanently locked in all resumes
+              </span>
+            </div>
+
+            <div>
+              <label className="text-xs font-medium text-slate-400 block mb-1">
+                Permanent Phone Number
+              </label>
+              <div className="text-lg font-bold text-white tracking-wide">
+                +2348135926846
+              </div>
+              <span className="text-[11px] text-sky-300/80">
+                🔒 Permanently locked in all resumes
+              </span>
+            </div>
+
+            <div>
+              <label className="text-xs font-medium text-slate-400 block mb-1">
+                Permanent LinkedIn Profile
+              </label>
+              <div className="text-sm font-semibold text-sky-300 tracking-wide break-all">
+                linkedin.com/in/estherariwayo1
               </div>
               <span className="text-[11px] text-sky-300/80">
                 🔒 Permanently locked in all resumes
