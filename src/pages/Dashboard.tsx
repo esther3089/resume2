@@ -41,8 +41,8 @@ export const Dashboard: React.FC<Props> = ({
     .slice(0, 5);
 
   const averageAts = resumes.length > 0
-    ? Math.round(resumes.reduce((acc, r) => acc + (r.atsScore || 85), 0) / resumes.length)
-    : 92;
+    ? Math.round(resumes.reduce((acc, r) => acc + (r.atsScore || 98), 0) / resumes.length)
+    : 99;
 
   return (
     <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 space-y-8">

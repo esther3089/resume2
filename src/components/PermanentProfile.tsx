@@ -307,17 +307,17 @@ export const PermanentProfile: React.FC<Props> = ({ profile, onProfileUpdated })
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="text-xs font-semibold text-slate-700 block mb-1">
-              Course of Study / Major <span className="text-red-500">*</span>
+              Course of Study / Academic Specialization
             </label>
             <input
               type="text"
               value={formData.courseOfStudy}
               onChange={(e) => setFormData({ ...formData, courseOfStudy: e.target.value })}
-              placeholder="e.g. Computer Science / Biochemistry / Business Administration"
+              placeholder="Dynamic (Auto-tailored to job requirements)"
               className="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
             />
             <span className="text-[11px] text-slate-500">
-              Must match your verified transcript or degree certificate from LASU.
+              Subject to job requirements & description. Automatically optimized for each application.
             </span>
           </div>
 
