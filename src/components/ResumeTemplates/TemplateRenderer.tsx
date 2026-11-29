@@ -15,7 +15,7 @@ export const TemplateRenderer: React.FC<Props> = ({ resume, templateOverride }) 
   const activeTemplate = templateOverride || resume.templateId || 'modern-pro';
 
   return (
-    <div id="resume-preview-document" className="w-full bg-slate-200/50 p-2 sm:p-6 flex justify-center">
+    <div id="resume-preview-document" className="resume-print-target w-full bg-slate-200/50 p-2 sm:p-6 flex justify-center">
       {activeTemplate === 'modern-pro' && <ModernProfessional resume={resume} />}
       {activeTemplate === 'corporate-exec' && <CorporateExecutive resume={resume} />}
       {activeTemplate === 'simple-ats' && <SimpleAts resume={resume} />}

@@ -5,12 +5,9 @@ import {
   TextRun,
   HeadingLevel,
   AlignmentType,
-  BorderStyle,
-  Table,
-  TableRow,
-  TableCell,
-  WidthType
+  BorderStyle
 } from 'docx';
+import { saveAs } from 'file-saver';
 import type { GeneratedResume } from '../types';
 
 export async function exportResumeToDocx(resume: GeneratedResume): Promise<void> {
@@ -319,15 +316,9 @@ export async function exportResumeToDocx(resume: GeneratedResume): Promise<void>
     ]
   });
 
-  // Pack into Blob and trigger browser download
+  // Pack into Blob and trigger cross-platform download
   const blob = await Packer.toBlob(doc);
   const fileName = `${resume.title.replace(/[^a-zA-Z0-9_-]/g, '_')}_${resume.content.fullName.replace(/\s+/g, '_')}.docx`;
 
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob);
-  link.download = fileName;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(link.href);
+  saveAs(blob, fileName);
 }

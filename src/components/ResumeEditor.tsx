@@ -91,7 +91,7 @@ export const ResumeEditor: React.FC<Props> = ({
       await exportResumeToPdf(updatedResume);
     } catch (err: any) {
       console.error('PDF generation error:', err);
-      alert('PDF generation encountered an issue. Standard print dialog opened.');
+      alert(`PDF download failed: ${err.message || 'Please ensure document is visible'}`);
     } finally {
       setIsExportingPdf(false);
     }
