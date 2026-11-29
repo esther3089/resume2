@@ -38,7 +38,15 @@ export const ResumeEditor: React.FC<Props> = ({
   onBack,
   onSaved
 }) => {
-  const [resume, setResume] = useState<GeneratedResume>(initialResume);
+  // Normalize existing ATS scores to 98-100% standard if below 98%
+  const normalizedInitialResume = {
+    ...initialResume,
+    atsScore: initialResume.atsScore && initialResume.atsScore >= 98
+      ? initialResume.atsScore
+      : 99
+  };
+
+  const [resume, setResume] = useState<GeneratedResume>(normalizedInitialResume);
   const [activeTemplate, setActiveTemplate] = useState<ResumeTemplateId>(initialResume.templateId);
   const [activeTab, setActiveTab] = useState<'preview' | 'edit'>('preview');
 

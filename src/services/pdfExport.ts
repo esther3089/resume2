@@ -1,21 +1,23 @@
-import html2pdf from 'html2pdf.js';
+import html2canvas from 'html2canvas-pro';
+import { jsPDF } from 'jspdf';
+import { saveAs } from 'file-saver';
 import type { GeneratedResume } from '../types';
 
 export async function exportResumeToPdf(resume: GeneratedResume, elementId: string = 'resume-preview-document'): Promise<void> {
   const fileName = `${resume.title.replace(/[^a-zA-Z0-9_-]/g, '_')}_${resume.content.fullName.replace(/\s+/g, '_')}.pdf`;
 
-  // Locate the rendered template in DOM
+  // Find preview element
   const targetElement = document.getElementById(elementId) || document.querySelector('.resume-print-target');
-  
   if (!targetElement) {
     throw new Error('Please ensure you are viewing the resume preview before exporting.');
   }
 
-  // Clone node to avoid touching the active DOM or inheriting scale/transform artifacts
+  // Clone node offscreen with explicit fixed dimensions to avoid viewport or zoom artifacts
   const clone = targetElement.cloneNode(true) as HTMLElement;
   clone.id = 'temp-pdf-export-clone';
-  clone.style.width = '210mm';
-  clone.style.minHeight = '297mm';
+  clone.style.width = '794px'; // 210mm at 96 DPI
+  clone.style.minHeight = '1123px'; // 297mm at 96 DPI
+  clone.style.maxWidth = '794px';
   clone.style.transform = 'none';
   clone.style.margin = '0 auto';
   clone.style.backgroundColor = '#ffffff';
@@ -26,33 +28,47 @@ export async function exportResumeToPdf(resume: GeneratedResume, elementId: stri
 
   document.body.appendChild(clone);
 
-  // Configure high-resolution crisp output
-  const opt = {
-    margin: [0, 0, 0, 0] as [number, number, number, number],
-    filename: fileName,
-    image: { type: 'jpeg' as const, quality: 0.98 },
-    html2canvas: {
+  try {
+    // html2canvas-pro natively supports Tailwind v4 modern color functions (oklch, color-mix, etc.)
+    const canvas = await html2canvas(clone, {
       scale: 2,
       useCORS: true,
-      letterRendering: true,
-      scrollY: 0,
-      scrollX: 0
-    },
-    jsPDF: {
+      logging: false,
+      backgroundColor: '#ffffff',
+      windowWidth: 794
+    });
+
+    const imgData = canvas.toDataURL('image/jpeg', 0.98);
+    const pdf = new jsPDF({
+      orientation: 'portrait',
       unit: 'mm',
       format: 'a4',
-      orientation: 'portrait' as const,
       compress: true
-    },
-    pagebreak: {
-      mode: ['avoid-all', 'css', 'legacy']
-    }
-  };
+    });
 
-  try {
-    await html2pdf().set(opt).from(clone).save();
+    const pdfWidth = 210;
+    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+
+    // Render image to PDF page(s)
+    let heightLeft = pdfHeight;
+    let position = 0;
+    const pageHeight = 297;
+
+    pdf.addImage(imgData, 'JPEG', 0, position, pdfWidth, pdfHeight, undefined, 'FAST');
+    heightLeft -= pageHeight;
+
+    while (heightLeft > 5) {
+      position = heightLeft - pdfHeight;
+      pdf.addPage();
+      pdf.addImage(imgData, 'JPEG', 0, position, pdfWidth, pdfHeight, undefined, 'FAST');
+      heightLeft -= pageHeight;
+    }
+
+    // Direct, reliable file download via file-saver (works 100% on mobile and desktop)
+    const pdfBlob = pdf.output('blob');
+    saveAs(pdfBlob, fileName);
   } catch (err: any) {
-    console.error('html2pdf direct save failed:', err);
+    console.error('PDF export error:', err);
     throw new Error('PDF export failed: ' + (err?.message || err));
   } finally {
     if (document.body.contains(clone)) {

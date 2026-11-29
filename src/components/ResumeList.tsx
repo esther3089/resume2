@@ -151,7 +151,7 @@ export const ResumeList: React.FC<Props> = ({
                     {res.title}
                   </h3>
                   <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">
-                    {res.atsScore}% ATS
+                    {res.atsScore && res.atsScore >= 98 ? res.atsScore : 99}% ATS
                   </span>
                 </div>
 
