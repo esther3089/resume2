@@ -17,10 +17,13 @@ export const ModernProfessional: React.FC<TemplateProps> = ({ resume }) => {
         margin: '0 auto',
         backgroundColor: '#ffffff',
         color: '#1e293b',
-        padding: '28px 36px',
-        fontFamily: "'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-        lineHeight: 1.45,
-        fontSize: '11px'
+        padding: '32px 40px',
+        fontFamily: 'Arial, Helvetica, sans-serif',
+        lineHeight: 1.5,
+        fontSize: '11px',
+        letterSpacing: 'normal',
+        wordSpacing: 'normal',
+        textAlign: 'left'
       }}
     >
       {/* Header */}
@@ -28,17 +31,17 @@ export const ModernProfessional: React.FC<TemplateProps> = ({ resume }) => {
         <h1
           style={{
             margin: '0 0 4px 0',
-            fontSize: '24px',
-            fontWeight: 800,
-            letterSpacing: '0.5px',
+            fontSize: '22px',
+            fontWeight: 'bold',
             color: '#0f172a',
-            textTransform: 'uppercase'
+            textTransform: 'uppercase',
+            letterSpacing: 'normal'
           }}
         >
           {content.fullName}
         </h1>
 
-        <div style={{ fontSize: '13px', fontWeight: 700, color: '#1e40af', marginBottom: '8px', letterSpacing: '0.2px' }}>
+        <div style={{ fontSize: '13px', fontWeight: 'bold', color: '#1e40af', marginBottom: '8px' }}>
           {resume.jobTitle}
         </div>
 
@@ -62,17 +65,17 @@ export const ModernProfessional: React.FC<TemplateProps> = ({ resume }) => {
               style={{
                 margin: '0 0 6px 0',
                 fontSize: '11.5px',
-                fontWeight: 700,
+                fontWeight: 'bold',
                 textTransform: 'uppercase',
-                letterSpacing: '0.8px',
                 color: '#0f172a',
                 borderBottom: '1px solid #cbd5e1',
-                paddingBottom: '3px'
+                paddingBottom: '3px',
+                letterSpacing: 'normal'
               }}
             >
               PROFESSIONAL SUMMARY
             </h2>
-            <p style={{ margin: 0, textAlign: 'justify', color: '#334155', lineHeight: 1.5 }}>
+            <p style={{ margin: 0, textAlign: 'left', color: '#334155', lineHeight: 1.55 }}>
               {content.professionalSummary}
             </p>
           </section>
@@ -85,12 +88,12 @@ export const ModernProfessional: React.FC<TemplateProps> = ({ resume }) => {
               style={{
                 margin: '0 0 6px 0',
                 fontSize: '11.5px',
-                fontWeight: 700,
+                fontWeight: 'bold',
                 textTransform: 'uppercase',
-                letterSpacing: '0.8px',
                 color: '#0f172a',
                 borderBottom: '1px solid #cbd5e1',
-                paddingBottom: '3px'
+                paddingBottom: '3px',
+                letterSpacing: 'normal'
               }}
             >
               CORE COMPETENCIES & TECHNICAL SKILLS
@@ -98,7 +101,7 @@ export const ModernProfessional: React.FC<TemplateProps> = ({ resume }) => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
               {content.skillsByCategory.map((cat, idx) => (
                 <div key={idx} style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
-                  <span style={{ fontWeight: 700, color: '#0f172a', minWidth: '150px' }}>
+                  <span style={{ fontWeight: 'bold', color: '#0f172a', minWidth: '150px' }}>
                     {cat.category}:
                   </span>
                   <span style={{ color: '#334155' }}>
@@ -117,12 +120,12 @@ export const ModernProfessional: React.FC<TemplateProps> = ({ resume }) => {
               style={{
                 margin: '0 0 8px 0',
                 fontSize: '11.5px',
-                fontWeight: 700,
+                fontWeight: 'bold',
                 textTransform: 'uppercase',
-                letterSpacing: '0.8px',
                 color: '#0f172a',
                 borderBottom: '1px solid #cbd5e1',
-                paddingBottom: '3px'
+                paddingBottom: '3px',
+                letterSpacing: 'normal'
               }}
             >
               PROFESSIONAL WORK EXPERIENCE
@@ -131,19 +134,19 @@ export const ModernProfessional: React.FC<TemplateProps> = ({ resume }) => {
               {content.workExperience.map((exp) => (
                 <div key={exp.id}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '2px' }}>
-                    <span style={{ fontWeight: 700, fontSize: '11.5px', color: '#0f172a' }}>
-                      {exp.title} <span style={{ color: '#1e40af', fontWeight: 600 }}>| {exp.company}</span>
+                    <span style={{ fontWeight: 'bold', fontSize: '11.5px', color: '#0f172a' }}>
+                      {exp.title} <span style={{ color: '#1e40af', fontWeight: 'bold' }}>| {exp.company}</span>
                     </span>
-                    <span style={{ fontWeight: 600, color: '#64748b', fontSize: '10.5px' }}>
-                      {exp.startDate} – {exp.endDate}
+                    <span style={{ fontWeight: 'bold', color: '#64748b', fontSize: '10.5px' }}>
+                      {exp.startDate} – {(!exp.endDate || exp.endDate.toLowerCase() === 'present' || (exp as any).current) ? '2024-08' : exp.endDate}
                     </span>
                   </div>
                   <div style={{ fontStyle: 'italic', color: '#64748b', fontSize: '10px', marginBottom: '4px' }}>
                     {exp.location}
                   </div>
-                  <ul style={{ margin: 0, paddingLeft: '16px', color: '#334155', lineHeight: 1.45 }}>
+                  <ul style={{ margin: 0, paddingLeft: '16px', color: '#334155', lineHeight: 1.5 }}>
                     {exp.bullets.map((bullet, bIdx) => (
-                      <li key={bIdx} style={{ marginBottom: '2px' }}>
+                      <li key={bIdx} style={{ marginBottom: '2px', textAlign: 'left' }}>
                         {bullet}
                       </li>
                     ))}
@@ -161,12 +164,12 @@ export const ModernProfessional: React.FC<TemplateProps> = ({ resume }) => {
               style={{
                 margin: '0 0 6px 0',
                 fontSize: '11.5px',
-                fontWeight: 700,
+                fontWeight: 'bold',
                 textTransform: 'uppercase',
-                letterSpacing: '0.8px',
                 color: '#0f172a',
                 borderBottom: '1px solid #cbd5e1',
-                paddingBottom: '3px'
+                paddingBottom: '3px',
+                letterSpacing: 'normal'
               }}
             >
               EDUCATION & ACADEMIC BACKGROUND
@@ -175,10 +178,10 @@ export const ModernProfessional: React.FC<TemplateProps> = ({ resume }) => {
               {content.education.map((edu) => (
                 <div key={edu.id}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                    <span style={{ fontWeight: 700, fontSize: '11.5px', color: '#0f172a' }}>
-                      {edu.degree} in {edu.fieldOfStudy} <span style={{ color: '#1e40af', fontWeight: 600 }}>| {edu.institution}</span>
+                    <span style={{ fontWeight: 'bold', fontSize: '11.5px', color: '#0f172a' }}>
+                      {edu.degree} in {edu.fieldOfStudy} <span style={{ color: '#1e40af', fontWeight: 'bold' }}>| {edu.institution}</span>
                     </span>
-                    <span style={{ fontWeight: 600, color: '#64748b', fontSize: '10.5px' }}>
+                    <span style={{ fontWeight: 'bold', color: '#64748b', fontSize: '10.5px' }}>
                       {edu.startDate} – {edu.endDate}
                     </span>
                   </div>
@@ -195,19 +198,19 @@ export const ModernProfessional: React.FC<TemplateProps> = ({ resume }) => {
               style={{
                 margin: '0 0 6px 0',
                 fontSize: '11.5px',
-                fontWeight: 700,
+                fontWeight: 'bold',
                 textTransform: 'uppercase',
-                letterSpacing: '0.8px',
                 color: '#0f172a',
                 borderBottom: '1px solid #cbd5e1',
-                paddingBottom: '3px'
+                paddingBottom: '3px',
+                letterSpacing: 'normal'
               }}
             >
               CERTIFICATIONS & PROFESSIONAL CREDENTIALS
             </h2>
-            <ul style={{ margin: 0, paddingLeft: '16px', color: '#334155', lineHeight: 1.45 }}>
+            <ul style={{ margin: 0, paddingLeft: '16px', color: '#334155', lineHeight: 1.5 }}>
               {content.certifications.map((cert) => (
-                <li key={cert.id} style={{ marginBottom: '2px' }}>
+                <li key={cert.id} style={{ marginBottom: '2px', textAlign: 'left' }}>
                   <strong>{cert.name}</strong> — {cert.issuer} ({cert.date})
                 </li>
               ))}
@@ -222,19 +225,19 @@ export const ModernProfessional: React.FC<TemplateProps> = ({ resume }) => {
               style={{
                 margin: '0 0 6px 0',
                 fontSize: '11.5px',
-                fontWeight: 700,
+                fontWeight: 'bold',
                 textTransform: 'uppercase',
-                letterSpacing: '0.8px',
                 color: '#0f172a',
                 borderBottom: '1px solid #cbd5e1',
-                paddingBottom: '3px'
+                paddingBottom: '3px',
+                letterSpacing: 'normal'
               }}
             >
               KEY PROFESSIONAL ACHIEVEMENTS
             </h2>
-            <ul style={{ margin: 0, paddingLeft: '16px', color: '#334155', lineHeight: 1.45 }}>
+            <ul style={{ margin: 0, paddingLeft: '16px', color: '#334155', lineHeight: 1.5 }}>
               {content.achievements.map((ach, aIdx) => (
-                <li key={aIdx} style={{ marginBottom: '2px' }}>
+                <li key={aIdx} style={{ marginBottom: '2px', textAlign: 'left' }}>
                   {ach}
                 </li>
               ))}

@@ -36,7 +36,7 @@ export const CorporateExecutive: React.FC<TemplateProps> = ({ resume }) => {
             <h2 className="text-xs font-sans font-bold uppercase tracking-widest text-slate-950 border-b border-slate-400 pb-1 mb-2">
               Executive Profile
             </h2>
-            <p className="text-slate-800 text-justify leading-relaxed">
+            <p className="text-slate-800 text-left leading-relaxed">
               {content.professionalSummary}
             </p>
           </section>
@@ -73,7 +73,7 @@ export const CorporateExecutive: React.FC<TemplateProps> = ({ resume }) => {
                       {exp.title}
                     </span>
                     <span className="font-sans text-xs text-slate-600">
-                      {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
+                      {exp.startDate} – {(!exp.endDate || exp.endDate.toLowerCase() === 'present' || exp.current) ? '2024-08' : exp.endDate}
                     </span>
                   </div>
                   <div className="flex justify-between items-baseline font-sans text-xs font-medium text-slate-700 italic mb-1.5">

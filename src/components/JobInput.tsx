@@ -100,9 +100,21 @@ export const JobInput: React.FC<Props> = ({ profile, settings, onGenerationCompl
         fullJobText += `\n\nSpecific Requirements & Qualifications:\n${requirements}`;
       }
 
+      // Determine job position title: if not entered by user, extract smartly from job description
+      let effectiveJobTitle = jobTitle.trim();
+      if (!effectiveJobTitle) {
+        const firstLine = jobDescription.trim().split('\n')[0].replace(/^(job title|role|position|seeking a|seeking an|hiring a|hiring an|we are looking for a|we are looking for an):?\s*/i, '').trim();
+        effectiveJobTitle = firstLine.length > 2 && firstLine.length < 50 ? firstLine : 'Professional Specialist';
+      }
+
+      let effectiveCompany = companyName.trim();
+      if (!effectiveCompany) {
+        effectiveCompany = 'Hiring Organization';
+      }
+
       const result = await generateTailoredResume({
-        jobTitle: jobTitle.trim() || 'Target Position',
-        companyName: companyName.trim() || 'Hiring Organization',
+        jobTitle: effectiveJobTitle,
+        companyName: effectiveCompany,
         jobDescription: fullJobText,
         templateId: selectedTemplate,
         userProfile: profile,

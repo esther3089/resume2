@@ -29,13 +29,35 @@ const PERMANENT_PROFILE = {
 export async function generateTailoredResume(request: GenerationRequest): Promise<GenerationResult> {
   const { jobTitle, companyName, jobDescription, templateId = 'modern-pro', userProfile, settings } = request;
 
+  // Clean and derive smart job position title if missing or if set to generic 'Target Position'
+  let cleanJobTitle = (jobTitle || '').trim();
+  if (!cleanJobTitle || /^target\s*(position|role)/i.test(cleanJobTitle)) {
+    const firstLineMatch = jobDescription.trim().split('\n')[0].replace(/^(job title|role|position|seeking a|seeking an|hiring a|hiring an|we are looking for a|we are looking for an):?\s*/i, '').trim();
+    if (firstLineMatch.length > 2 && firstLineMatch.length < 50 && !/^target/i.test(firstLineMatch)) {
+      cleanJobTitle = firstLineMatch;
+    } else {
+      cleanJobTitle = 'Operations & Project Specialist';
+    }
+  }
+
+  let cleanCompany = (companyName || '').trim();
+  if (!cleanCompany || /^hiring\s*org/i.test(cleanCompany)) {
+    cleanCompany = '';
+  }
+
+  const sanitizedRequest: GenerationRequest = {
+    ...request,
+    jobTitle: cleanJobTitle,
+    companyName: cleanCompany
+  };
+
   // 1. Analyze Job Description & Extract Keywords
-  const analysis = extractJobKeywords(jobDescription, jobTitle);
+  const analysis = extractJobKeywords(jobDescription, cleanJobTitle);
 
   // 3. Check for external API integration (Gemini or OpenAI)
   if (settings.aiProvider === 'gemini' && settings.geminiApiKey) {
     try {
-      const aiResponse = await callGeminiAPI(request, analysis);
+      const aiResponse = await callGeminiAPI(sanitizedRequest, analysis);
       return {
         resume: aiResponse
       };
@@ -44,7 +66,7 @@ export async function generateTailoredResume(request: GenerationRequest): Promis
     }
   } else if (settings.aiProvider === 'openai' && settings.openaiApiKey) {
     try {
-      const aiResponse = await callOpenAIAPI(request, analysis);
+      const aiResponse = await callOpenAIAPI(sanitizedRequest, analysis);
       return {
         resume: aiResponse
       };
@@ -54,7 +76,7 @@ export async function generateTailoredResume(request: GenerationRequest): Promis
   }
 
   // 4. Default / Fallback: Intelligent Local ATS Tailoring Engine (98% - 100% Guaranteed Standard)
-  const localResume = generateLocalAtsResume(request, analysis);
+  const localResume = generateLocalAtsResume(sanitizedRequest, analysis);
   return {
     resume: localResume
   };
@@ -258,9 +280,9 @@ function generateLocalAtsResume(
 
   return {
     id: resumeId,
-    title: `${jobTitle || 'Professional'} Resume - ${companyName || 'Target Role'}`,
-    jobTitle: jobTitle || 'Target Role',
-    companyName: companyName || 'Company',
+    title: `${jobTitle || 'Professional'} Resume${companyName ? ` - ${companyName}` : ''}`,
+    jobTitle: jobTitle || 'Operations Specialist',
+    companyName: companyName || 'Hiring Organization',
     jobDescription,
     createdAt: now,
     updatedAt: now,

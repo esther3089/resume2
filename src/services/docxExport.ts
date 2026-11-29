@@ -10,6 +10,27 @@ import {
 import { saveAs } from 'file-saver';
 import type { GeneratedResume } from '../types';
 
+function resolvePositionFileName(resume: GeneratedResume): string {
+  let position = (resume.jobTitle || '').trim();
+  if (!position || /^target\s*(position|role)/i.test(position)) {
+    if (resume.title && !/^target/i.test(resume.title)) {
+      position = resume.title.split('-')[0].replace(/resume/i, '').trim();
+    }
+    if (!position || /^target/i.test(position)) {
+      if (resume.jobDescription) {
+        const firstLine = resume.jobDescription.trim().split('\n')[0].replace(/^(job title|role|position|seeking a|seeking an|hiring a|hiring an|we are looking for a|we are looking for an):?\s*/i, '').trim();
+        if (firstLine.length > 2 && firstLine.length < 50 && !/^target/i.test(firstLine)) {
+          position = firstLine;
+        }
+      }
+    }
+  }
+  if (!position || /^target/i.test(position)) {
+    position = 'Operations_Specialist';
+  }
+  return position.replace(/[^a-zA-Z0-9]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+}
+
 export async function exportResumeToDocx(resume: GeneratedResume): Promise<void> {
   const content = resume.content;
 
@@ -149,7 +170,7 @@ export async function exportResumeToDocx(resume: GeneratedResume): Promise<void>
               color: '1E3A8A'
             }),
             new TextRun({
-              text: `\t${exp.startDate} – ${exp.current ? 'Present' : exp.endDate}${exp.location ? ` | ${exp.location}` : ''}`,
+              text: `\t${exp.startDate} – ${(!exp.endDate || exp.endDate.toLowerCase() === 'present' || exp.current) ? '2024-08' : exp.endDate}${exp.location ? ` | ${exp.location}` : ''}`,
               size: 19,
               font: 'Calibri',
               color: '64748B'
@@ -318,7 +339,9 @@ export async function exportResumeToDocx(resume: GeneratedResume): Promise<void>
 
   // Pack into Blob and trigger cross-platform download
   const blob = await Packer.toBlob(doc);
-  const fileName = `${resume.title.replace(/[^a-zA-Z0-9_-]/g, '_')}_${resume.content.fullName.replace(/\s+/g, '_')}.docx`;
+  const cleanPosition = resolvePositionFileName(resume);
+  const cleanName = (resume.content?.fullName || 'Esther_Ariwayo_Oluwatobi').trim().replace(/[^a-zA-Z0-9]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+  const fileName = `${cleanPosition}_${cleanName}.docx`;
 
   saveAs(blob, fileName);
 }

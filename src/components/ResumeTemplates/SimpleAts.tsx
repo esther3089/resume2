@@ -30,7 +30,7 @@ export const SimpleAts: React.FC<TemplateProps> = ({ resume }) => {
             <h2 className="text-xs font-bold uppercase tracking-wider border-b border-black pb-0.5 mb-1.5">
               PROFESSIONAL SUMMARY
             </h2>
-            <p className="text-justify leading-snug">
+            <p className="text-left leading-snug">
               {content.professionalSummary}
             </p>
           </div>
@@ -64,7 +64,7 @@ export const SimpleAts: React.FC<TemplateProps> = ({ resume }) => {
                 <div key={exp.id}>
                   <div className="flex justify-between font-bold">
                     <span>{exp.title}</span>
-                    <span>{exp.startDate} – {exp.current ? 'Present' : exp.endDate}</span>
+                    <span>{exp.startDate} – {(!exp.endDate || exp.endDate.toLowerCase() === 'present' || exp.current) ? '2024-08' : exp.endDate}</span>
                   </div>
                   <div className="flex justify-between italic mb-1 text-[11.5px]">
                     <span>{exp.company}</span>

@@ -37,7 +37,7 @@ export const ExperiencedPro: React.FC<TemplateProps> = ({ resume }) => {
         {/* Executive Summary */}
         {content.professionalSummary && (
           <section>
-            <div className="bg-slate-100/80 px-4 py-3 rounded border-l-4 border-slate-800 text-slate-800 leading-normal text-justify">
+            <div className="bg-slate-100/80 px-4 py-3 rounded border-l-4 border-slate-800 text-slate-800 leading-normal text-left">
               <span className="font-bold block text-xs uppercase tracking-wider text-slate-900 mb-1">
                 Executive Career Profile
               </span>
@@ -81,7 +81,7 @@ export const ExperiencedPro: React.FC<TemplateProps> = ({ resume }) => {
                       {exp.title}
                     </span>
                     <span className="text-xs font-semibold text-slate-600">
-                      {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
+                      {exp.startDate} – {(!exp.endDate || exp.endDate.toLowerCase() === 'present' || exp.current) ? '2024-08' : exp.endDate}
                     </span>
                   </div>
                   <div className="text-xs font-bold text-slate-700 mb-1">

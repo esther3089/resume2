@@ -53,7 +53,7 @@ export const GraduateEntry: React.FC<TemplateProps> = ({ resume }) => {
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-l-4 border-sky-600 pl-2 mb-2">
               Career Profile
             </h2>
-            <p className="text-slate-700 text-justify leading-relaxed">
+            <p className="text-slate-700 text-left leading-relaxed">
               {content.professionalSummary}
             </p>
           </section>
@@ -124,7 +124,7 @@ export const GraduateEntry: React.FC<TemplateProps> = ({ resume }) => {
                       {exp.title}
                     </span>
                     <span className="text-xs font-medium text-slate-500">
-                      {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
+                      {exp.startDate} – {(!exp.endDate || exp.endDate.toLowerCase() === 'present' || exp.current) ? '2024-08' : exp.endDate}
                     </span>
                   </div>
                   <div className="text-xs font-semibold text-sky-800 mb-1">

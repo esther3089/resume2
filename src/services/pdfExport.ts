@@ -3,8 +3,32 @@ import { jsPDF } from 'jspdf';
 import { saveAs } from 'file-saver';
 import type { GeneratedResume } from '../types';
 
+function resolvePositionFileName(resume: GeneratedResume): string {
+  let position = (resume.jobTitle || '').trim();
+  if (!position || /^target\s*(position|role)/i.test(position)) {
+    if (resume.title && !/^target/i.test(resume.title)) {
+      position = resume.title.split('-')[0].replace(/resume/i, '').trim();
+    }
+    if (!position || /^target/i.test(position)) {
+      if (resume.jobDescription) {
+        const firstLine = resume.jobDescription.trim().split('\n')[0].replace(/^(job title|role|position|seeking a|seeking an|hiring a|hiring an|we are looking for a|we are looking for an):?\s*/i, '').trim();
+        if (firstLine.length > 2 && firstLine.length < 50 && !/^target/i.test(firstLine)) {
+          position = firstLine;
+        }
+      }
+    }
+  }
+  if (!position || /^target/i.test(position)) {
+    position = 'Operations_Specialist';
+  }
+  return position.replace(/[^a-zA-Z0-9]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+}
+
 export async function exportResumeToPdf(resume: GeneratedResume, elementId: string = 'resume-preview-document'): Promise<void> {
-  const fileName = `${resume.title.replace(/[^a-zA-Z0-9_-]/g, '_')}_${resume.content.fullName.replace(/\s+/g, '_')}.pdf`;
+  // Format filename with clean position and legal name: e.g. Operations_Analyst_Esther_Ariwayo_Oluwatobi.pdf
+  const cleanPosition = resolvePositionFileName(resume);
+  const cleanName = (resume.content?.fullName || 'Esther_Ariwayo_Oluwatobi').trim().replace(/[^a-zA-Z0-9]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+  const fileName = `${cleanPosition}_${cleanName}.pdf`;
 
   // Find preview element
   const targetElement = document.getElementById(elementId) || document.querySelector('.resume-print-target');
@@ -30,7 +54,7 @@ export async function exportResumeToPdf(resume: GeneratedResume, elementId: stri
 
   try {
     const canvas = await html2canvas(clone, {
-      scale: 2, // 2x for retina-grade crisp text
+      scale: 2, // 2x crispness
       useCORS: true,
       logging: false,
       backgroundColor: '#ffffff',
